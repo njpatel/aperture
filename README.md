@@ -1,6 +1,9 @@
 <img src="overlay/apps/web/public/aperture.svg" width="52" alt="">
 
-# Aperture
+# Aperture (alpha)
+
+> [!WARNING]
+> **Aperture is alpha software.** Expect bugs and changes to how channels work. A T3 update can break compatibility. Try the Channels demo before using Aperture for important work.
 
 A custom frontend for T3 Code. Give a project a **#channel** with a coordinating thread, a tab for each piece of work and a sidebar that shows who needs an answer.
 
@@ -35,6 +38,6 @@ You can always choose **View → Restore Bundled Frontend** in the desktop app, 
 
 ## Releases
 
-[Downloads](https://github.com/njpatel/aperture/releases) list the exact T3 desktop version each ZIP supports. Install the matching release even if another one is newer. Stable builds and nightly prereleases use separate tags. Each ZIP includes its source revisions, checksums and third-party notices.
+[Downloads](https://github.com/njpatel/aperture/releases) list the exact T3 desktop version each ZIP supports. Install the matching release even if another one is newer. Aperture is in alpha for both the stable and nightly versions of T3 Code. Each ZIP includes its source revisions, checksums and third-party notices.
 
 [Agent instructions](AGENTS.md) · [Build and release guide](CONTRIBUTING.md) · [MIT license](LICENSE) · [Upstream branding policy](TRADEMARK.md)
