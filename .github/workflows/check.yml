@@ -1,0 +1,31 @@
+name: Check pull requests
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts
+      - name: Prepare a clean T3 checkout
+        run: |
+          if test -f nightly.json; then
+            python3 scripts/prepare.py .build/t3 "$(jq -r .tag nightly.json)" "$(jq -r .commit nightly.json)"
+          else
+            python3 scripts/prepare.py .build/t3
+          fi
+      - uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb
+        with:
+          node-version-file: .build/t3/package.json
+          cache: false
+          run-install: false
+      - name: Install locked dependencies
+        working-directory: .build/t3
+        run: |
+          vp install --frozen-lockfile
+          node apps/web/node_modules/playwright/cli.js install --with-deps --only-shell chromium
+      - run: bash scripts/check.sh .build/t3

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<title>Aperture</title>
+<defs><path id="blade" d="M13.1 5.1A21.8 21.8 0 0 1 33.9 4.6L19.3 16.1H6.1Z"/></defs>
+<g transform="rotate(-12 24 24)">
+<use href="#blade" transform="rotate(0 24 24)" fill="#f1b566"/>
+<use href="#blade" transform="rotate(60 24 24)" fill="#dc8941"/>
+<use href="#blade" transform="rotate(120 24 24)" fill="#cb633a"/>
+<use href="#blade" transform="rotate(180 24 24)" fill="#d97642"/>
+<use href="#blade" transform="rotate(240 24 24)" fill="#ed9e49"/>
+<use href="#blade" transform="rotate(300 24 24)" fill="#f7c87a"/>
+</g></svg>

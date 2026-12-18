@@ -1,0 +1,49 @@
+name: Track T3 releases
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '14,44 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aperture-releases
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'njpatel/aperture' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      pending: ${{ steps.plan.outputs.pending }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp 'repos/{owner}/{repo}/releases?per_page=100' |
+            jq 'add // []' | python3 scripts/plan.py >> "$GITHUB_OUTPUT"
+        shell: bash
+  release:
+    needs: plan
+    if: needs.plan.outputs.pending == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/build.yml
+    with:
+      tag: ${{ matrix.tag }}
+      sha: ${{ matrix.sha }}
+      release: ${{ matrix.release }}
+      kind: ${{ matrix.kind }}
