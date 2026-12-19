@@ -26,7 +26,15 @@ To try it first, open **Open Channels demo** in the command palette. The demo us
 3. Keep the coordinator in the first tab. Open workers from the right sidebar and use the second row for the selected thread's browser, terminal and other tools.
 4. Type `#` to reference another channel. Selecting it inserts a reference to its coordinator. You decide when to send.
 
-For rounded panes with narrow gaps, choose **Inset** under Settings → Appearance → Workspace panes. The theme is yours to choose.
+## Golden Hour
+
+[Golden Hour](themes/golden-hour.json) is an optional theme for Aperture and T3 Code. Light mode pairs warm paper with dark brown text. Dark mode uses charcoal, cream and amber, with quiet scrollbars and subtle pane borders. The dark palette takes inspiration from Rex's Sonoran Dusk.
+
+To install it, paste this into a thread on the machine running your T3 desktop app.
+
+> Install the Golden Hour theme from https://github.com/njpatel/aperture/blob/main/themes/golden-hour.json. Keep my current light, dark or system preference and leave my workspace layout unchanged.
+
+You can also download the JSON and import it in **Settings → Appearance → Create theme**. For rounded panes with narrow gaps in Aperture, choose **Inset** under **Settings → Appearance → Workspace panes**.
 
 ## Updates and rollback
 
